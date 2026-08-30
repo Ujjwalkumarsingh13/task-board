@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TaskBoard</title>
+  <script>
+    // Simple entry point: send logged-in users to their dashboard, everyone else to login
+    const token = localStorage.getItem('token');
+    window.location.replace(token ? 'dashboard.html' : 'login.html');
+  </script>
+</head>
+<body></body>
+</html>

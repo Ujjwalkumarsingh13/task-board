@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Projects — TaskBoard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="container">
+    <div class="board-header">
+      <div>
+        <h1 class="page-title">My projects</h1>
+        <p class="page-subtitle">Projects you own or are a member of.</p>
+      </div>
+      <button class="btn" id="newProjectBtn">+ New project</button>
+    </div>
+
+    <div class="grid" id="projectGrid">
+      <div class="spinner-note">Loading projects…</div>
+    </div>
+  </div>
+
+  <!-- Create project modal -->
+  <div class="modal-backdrop" id="createModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>New project</span>
+        <span class="modal-close" id="closeCreateModal">&times;</span>
+      </div>
+      <div class="error-box" id="createErrorBox"></div>
+      <form id="createProjectForm">
+        <div class="field">
+          <label for="projectName">Project name</label>
+          <input type="text" id="projectName" required placeholder="e.g. Website Redesign" />
+        </div>
+        <div class="field">
+          <label for="projectDescription">Description (optional)</label>
+          <textarea id="projectDescription" placeholder="What is this project about?"></textarea>
+        </div>
+        <button type="submit" class="btn full" id="createSubmitBtn">Create project</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

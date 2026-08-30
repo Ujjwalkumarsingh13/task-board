@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board — TaskBoard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="container" style="max-width:1240px;">
+    <div class="board-header">
+      <div>
+        <h1 class="page-title" id="projectName">Loading…</h1>
+        <p class="page-subtitle" id="projectDescription"></p>
+      </div>
+      <button class="btn outline" id="inviteBtn" style="display:none;">+ Invite member</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 260px; gap:24px; align-items:start;">
+      <div id="boardArea">
+        <div class="board-columns">
+          <div class="column" data-status="todo">
+            <div class="column-header">
+              <span class="column-title"><span class="dot todo"></span>To Do</span>
+              <span class="column-count" id="count-todo">0</span>
+            </div>
+            <div id="cards-todo"></div>
+            <button class="add-task-btn" data-status="todo">+ Add task</button>
+          </div>
+
+          <div class="column" data-status="in_progress">
+            <div class="column-header">
+              <span class="column-title"><span class="dot in_progress"></span>In Progress</span>
+              <span class="column-count" id="count-in_progress">0</span>
+            </div>
+            <div id="cards-in_progress"></div>
+            <button class="add-task-btn" data-status="in_progress">+ Add task</button>
+          </div>
+
+          <div class="column" data-status="done">
+            <div class="column-header">
+              <span class="column-title"><span class="dot done"></span>Done</span>
+              <span class="column-count" id="count-done">0</span>
+            </div>
+            <div id="cards-done"></div>
+            <button class="add-task-btn" data-status="done">+ Add task</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size:14px; margin-bottom:8px;">Members</h3>
+        <div id="memberList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create task modal -->
+  <div class="modal-backdrop" id="createTaskModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>New task</span>
+        <span class="modal-close" id="closeCreateTaskModal">&times;</span>
+      </div>
+      <div class="error-box" id="createTaskError"></div>
+      <form id="createTaskForm">
+        <input type="hidden" id="newTaskStatus" value="todo" />
+        <div class="field">
+          <label for="newTaskTitle">Title</label>
+          <input type="text" id="newTaskTitle" required placeholder="e.g. Design the landing page" />
+        </div>
+        <div class="field">
+          <label for="newTaskDesc">Description (optional)</label>
+          <textarea id="newTaskDesc" placeholder="Add more detail…"></textarea>
+        </div>
+        <div class="task-detail-row">
+          <div class="task-detail-field">
+            <label for="newTaskAssignee">Assign to</label>
+            <select id="newTaskAssignee"></select>
+          </div>
+          <div class="task-detail-field">
+            <label for="newTaskDue">Due date</label>
+            <input type="date" id="newTaskDue" />
+          </div>
+        </div>
+        <button type="submit" class="btn full" id="createTaskSubmit">Add task</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task detail modal -->
+  <div class="modal-backdrop" id="taskDetailModal">
+    <div class="modal wide">
+      <div class="modal-title">
+        <span id="detailTitle">Task</span>
+        <span class="modal-close" id="closeTaskDetailModal">&times;</span>
+      </div>
+      <p class="task-detail-desc" id="detailDesc"></p>
+
+      <div class="task-detail-row">
+        <div class="task-detail-field">
+          <label>Status</label>
+          <select id="detailStatus">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="task-detail-field">
+          <label>Assignee</label>
+          <select id="detailAssignee"></select>
+        </div>
+        <div class="task-detail-field">
+          <label>Due date</label>
+          <input type="date" id="detailDue" />
+        </div>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Created by <span id="detailCreator"></span></p>
+
+      <button class="btn danger small" id="deleteTaskBtn" style="margin-bottom:16px;">Delete task</button>
+
+      <h4 style="margin:16px 0 4px; font-size:13px; text-transform:uppercase; color:var(--muted);">Comments</h4>
+      <div class="comment-list" id="commentList"></div>
+      <form class="comment-form" id="commentForm">
+        <textarea id="commentInput" placeholder="Write a comment…" required></textarea>
+        <button type="submit" class="btn small">Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Invite member modal -->
+  <div class="modal-backdrop" id="inviteModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>Invite a member</span>
+        <span class="modal-close" id="closeInviteModal">&times;</span>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">They must already have a TaskBoard account.</p>
+      <div class="error-box" id="inviteError"></div>
+      <div class="success-box" id="inviteSuccess"></div>
+      <form id="inviteForm">
+        <div class="field">
+          <label for="inviteEmail">Email address</label>
+          <input type="email" id="inviteEmail" required placeholder="teammate@example.com" />
+        </div>
+        <button type="submit" class="btn full">Send invite</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/project.js"></script>
+</body>
+</html>
